@@ -1,0 +1,70 @@
+class Program61 {
+
+    static void printLetter(char ch, int i, int j, int n) {
+
+        int mid = n / 2;
+
+        switch (ch) {
+
+            // ---------- J ----------
+            case 'J':
+                if (i == 0 ||
+                    j == mid ||
+                    (i == n-1 && j <= mid) ||
+                    (j == 0 && i >= mid))
+                    System.out.print("* ");
+                else System.out.print("  ");
+                break;
+
+            // ---------- R ----------
+            case 'R':
+                if (j == 0 ||
+                   (i == 0 && j < n-1) ||
+                   (i == mid && j < n-1) ||
+                   (j == n-1 && i > 0 && i < mid) ||
+                   (i - j == mid))
+                    System.out.print("* ");
+                else System.out.print("  ");
+                break;
+
+            // ---------- N ----------
+            case 'N':
+                if (j == 0 || j == n-1 || i == j)
+                    System.out.print("* ");
+                else System.out.print("  ");
+                break;
+
+            // ---------- T ----------
+            case 'T':
+                if (i == 0 || j == mid)
+                    System.out.print("* ");
+                else System.out.print("  ");
+                break;
+
+            // ---------- SPACE ----------
+            case ' ':
+                System.out.print("  ");
+                break;
+        }
+    }
+
+    public static void main(String[] args) {
+
+        String word = "JR NTR";   // direct printing
+        int n = 5;                // ✅ 5 rows
+
+        for (int i = 0; i < n; i++) {
+
+            for (char ch : word.toCharArray()) {
+
+                for (int j = 0; j < n; j++) {
+                    printLetter(ch, i, j, n);
+                }
+
+                System.out.print("   "); // space between letters
+            }
+
+            System.out.println();
+        }
+    }
+}
